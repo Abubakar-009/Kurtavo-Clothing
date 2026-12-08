@@ -252,6 +252,9 @@ a {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.25rem;
 }
+.shop-layout .product-grid { grid-template-columns: repeat(3, 1fr); }
+
+I
 
 .product-card {
   background: var(--white);
@@ -509,7 +512,8 @@ th {
   .two-col {
     grid-template-columns: 1fr;
   }
-
+  .shop-layout .product-grid { grid-template-columns: repeat(2, 1fr); }
+  
   .category-row,
   .values,
   .footer-grid {
@@ -565,5 +569,6 @@ th {
 
   .hero {
     padding: 3rem 0;
+    
   }
 }
