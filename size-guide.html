@@ -109,10 +109,11 @@
       <div class="footer-grid">
         <div>
           <h3>Newsletter</h3>
-          <form class="newsletter" action="#">
-            <input type="email" id="news-email" placeholder="Your email" aria-label="Email for newsletter">
+          <form class="newsletter" id="newsletter-form" action="#" novalidate>
+            <input type="email" id="news-email" name="email" placeholder="Your email" aria-label="Email for newsletter" aria-describedby="newsletter-msg" maxlength="100" required>
             <button class="btn btn-small" type="submit">Sign up</button>
           </form>
+          <p class="newsletter-msg" id="newsletter-msg" aria-live="polite"></p>
         </div>
         <div>
           <h3>Follow us</h3>
@@ -160,7 +161,19 @@
     </div>
     <button class="btn cart-checkout" id="cart-checkout" type="button" disabled>Checkout</button>
   </aside>
+  <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-describedby="checkout-description" hidden>
+    <div class="checkout-modal-backdrop" data-checkout-close aria-hidden="true"></div>
+    <section class="checkout-dialog">
+      <button class="checkout-close" type="button" data-checkout-close aria-label="Close checkout dialog">×</button>
+      <div class="checkout-mark" aria-hidden="true">✓</div>
+      <p class="cart-eyebrow">Kurtavo checkout</p>
+      <h2 id="checkout-title">Checkout</h2>
+      <p id="checkout-description">Your cart is ready. Online checkout will be available soon.</p>
+      <button class="btn checkout-done" type="button" data-checkout-close>Continue shopping</button>
+    </section>
+  </div>
   <script src="cart.js"></script>
+  <script src="newsletter.js"></script>
 
 </body>
 </html>

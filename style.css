@@ -467,6 +467,101 @@ a {
   cursor: not-allowed;
 }
 
+.checkout-modal[hidden] {
+  display: none;
+}
+
+.checkout-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.checkout-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(20, 22, 31, .68);
+  cursor: pointer;
+}
+
+.checkout-dialog {
+  position: relative;
+  width: min(100%, 27rem);
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--marigold);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 24px 70px rgba(20, 22, 31, .28);
+  text-align: center;
+  animation: checkout-enter .2s ease-out;
+}
+
+.checkout-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.checkout-mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.checkout-dialog .cart-eyebrow {
+  margin-bottom: .4rem;
+}
+
+.checkout-dialog h2 {
+  margin-bottom: .6rem;
+}
+
+.checkout-dialog > p:not(.cart-eyebrow) {
+  margin: 0 auto 1.5rem;
+  color: #5b5e66;
+}
+
+.checkout-done {
+  width: 100%;
+}
+
+@keyframes checkout-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 body.cart-open {
   overflow: hidden;
 }
@@ -721,6 +816,20 @@ th {
   border-radius: 4px;
 }
 
+.newsletter-msg {
+  min-height: 1.5em;
+  margin: .5rem 0 0;
+  font-size: .9rem;
+}
+
+.newsletter-msg.good {
+  color: #b7e4c7;
+}
+
+.newsletter-msg.bad {
+  color: #ffb4a9;
+}
+
 .copyright {
   border-top: 1px solid var(--indigo);
   margin-top: 2rem;
@@ -799,7 +908,9 @@ th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cart-drawer {
+  .cart-drawer,
+  .checkout-dialog {
     transition: none;
+    animation: none;
   }
 }

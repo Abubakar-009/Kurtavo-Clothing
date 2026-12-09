@@ -9,10 +9,12 @@
   var summary = document.getElementById("cart-summary");
   var subtotal = document.getElementById("cart-subtotal");
   var checkoutButton = document.getElementById("cart-checkout");
+  var checkoutModal = document.getElementById("checkout-modal");
 
-  if (!openButton || !drawer || !backdrop || !cartItems || !emptyState || !summary || !subtotal || !checkoutButton) return;
+  if (!openButton || !drawer || !backdrop || !cartItems || !emptyState || !summary || !subtotal || !checkoutButton || !checkoutModal) return;
 
   var closeButtons = drawer.querySelectorAll("[data-cart-close]");
+  var checkoutCloseButtons = checkoutModal.querySelectorAll("[data-checkout-close]");
   var countBadge = openButton.querySelector(".cart-count");
   var focusableSelector = "a[href], button:not([disabled])";
   var storageKey = "kurtavo-cart";
@@ -95,6 +97,11 @@
     openButton.focus();
   }
 
+  function closeCheckout() {
+    checkoutModal.hidden = true;
+    checkoutButton.focus();
+  }
+
   openButton.addEventListener("click", function () {
     if (drawer.hidden) {
       openCart();
@@ -110,8 +117,13 @@
 
   checkoutButton.addEventListener("click", function () {
     if (cart.length > 0) {
-      window.alert("Checkout");
+      checkoutModal.hidden = false;
+      checkoutModal.querySelector(".checkout-close").focus();
     }
+  });
+
+  checkoutCloseButtons.forEach(function (button) {
+    button.addEventListener("click", closeCheckout);
   });
 
   cartItems.addEventListener("click", function (event) {
@@ -163,6 +175,28 @@
   });
 
   document.addEventListener("keydown", function (event) {
+    if (!checkoutModal.hidden) {
+      if (event.key === "Escape") {
+        closeCheckout();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      var checkoutFocusable = checkoutModal.querySelectorAll(focusableSelector);
+      var firstCheckoutControl = checkoutFocusable[0];
+      var lastCheckoutControl = checkoutFocusable[checkoutFocusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstCheckoutControl) {
+        event.preventDefault();
+        lastCheckoutControl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastCheckoutControl) {
+        event.preventDefault();
+        firstCheckoutControl.focus();
+      }
+      return;
+    }
+
     if (drawer.hidden) return;
 
     if (event.key === "Escape") {

@@ -1,8 +1,3 @@
-/* ==========================================================
-   newsletter.js - Footer newsletter sign-up (on every page)
-   Feature 3 of 3. Checks the email and shows a message.
-   The address is not stored anywhere.
-   ========================================================== */
 (function () {
   "use strict";
 
@@ -25,7 +20,7 @@
       message.textContent = "Enter a valid email, for example name@example.com.";
     } else {
       message.className = "newsletter-msg good";
-      message.textContent = "Thanks for subscribing!";
+      message.textContent = "Thanks for your interest! Newsletter signup is not connected to a mailing service yet.";
       form.reset();
     }
   });
