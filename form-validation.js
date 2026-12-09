@@ -107,7 +107,7 @@
 
     // All valid: show confirmation (textContent keeps the name safe)
     successBox.textContent = "Thank you, " + fields.name.value.trim() +
-      "! Your message has been received. We will reply to your email soon.";
+      "! Your message is ready. The contact form is not connected to a mail service yet.";
     successBox.hidden = false;
     form.reset();
     updateCounter();

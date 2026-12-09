@@ -40,18 +40,23 @@
       <!-- ========== CUSTOMER SUPPORT FORM ========== -->
       <section>
         <h2>Customer support form</h2>
-        <form class="contact-form" action="#" method="post" novalidate>
+        <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
           <label for="name">Name</label>
-          <input type="text" id="name" name="name">
+          <input type="text" id="name" name="name" aria-describedby="name-error" maxlength="50" required>
+          <p class="field-error" id="name-error" aria-live="polite"></p>
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email">
+          <input type="email" id="email" name="email" aria-describedby="email-error" maxlength="100" required>
+          <p class="field-error" id="email-error" aria-live="polite"></p>
 
           <label for="inquiry">Inquiry</label>
-          <textarea id="inquiry" name="inquiry" rows="5"></textarea>
+          <textarea id="inquiry" name="inquiry" rows="5" aria-describedby="inquiry-error inquiry-count" maxlength="500" required></textarea>
+          <p class="field-error" id="inquiry-error" aria-live="polite"></p>
+          <p class="character-count" id="inquiry-count" aria-live="polite"></p>
 
           <button class="btn" type="submit">Send message</button>
         </form>
+        <p class="form-success" id="form-success" role="status" hidden></p>
       </section>
 
       <!-- ========== STORE INFORMATION + MAP ========== -->
@@ -137,6 +142,7 @@
   </div>
   <script src="cart.js"></script>
   <script src="newsletter.js"></script>
+  <script src="form-validation.js"></script>
 
 </body>
 </html>

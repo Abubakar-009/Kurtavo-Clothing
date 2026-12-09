@@ -751,6 +751,35 @@ th {
   background: var(--white);
 }
 
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+  border-color: #b42318;
+}
+
+.field-error {
+  min-height: 1.5em;
+  margin: .2rem 0 0;
+  color: #b42318;
+  font-size: .9rem;
+}
+
+.character-count {
+  margin: .25rem 0 0;
+  color: #5b5e66;
+  font-size: .85rem;
+  text-align: right;
+}
+
+.character-count.over {
+  color: #b42318;
+}
+
+.form-success {
+  margin-top: 1rem;
+  color: #176b3a;
+  font-weight: 700;
+}
+
 .contact-form .btn {
   margin-top: 1.25rem;
 }
