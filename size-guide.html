@@ -23,6 +23,9 @@
         <li><a href="about.html">About Us</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
+      <button class="cart-trigger" type="button" data-cart-open aria-controls="cart-drawer" aria-expanded="false">
+        Cart <span class="cart-count" aria-hidden="true">0</span>
+      </button>
     </div>
   </header>
 
@@ -131,6 +134,33 @@
       <p class="copyright">&copy; 2026 Kurtavo Clothing, Rawalpindi.</p>
     </div>
   </footer>
+
+  <button class="cart-backdrop" type="button" data-cart-backdrop aria-label="Close cart" hidden></button>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-drawer-header">
+      <div>
+        <p class="cart-eyebrow">Kurtavo</p>
+        <h2 id="cart-title">Your cart</h2>
+      </div>
+      <button class="cart-close" type="button" data-cart-close aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items" aria-live="polite" hidden></div>
+    <div class="cart-empty" id="cart-empty">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 17h28l-2 25H12l-2-25Z"></path>
+        <path d="M17 18v-5a7 7 0 0 1 14 0v5"></path>
+      </svg>
+      <h3>Your cart is empty</h3>
+      <p>Find something you love in our latest collection.</p>
+      <a class="btn" href="shop.html" data-cart-close>Continue shopping</a>
+    </div>
+    <div class="cart-summary" id="cart-summary" hidden>
+      <div class="cart-summary-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
+      <p>Shipping and taxes are calculated at checkout.</p>
+    </div>
+    <button class="btn cart-checkout" id="cart-checkout" type="button" disabled>Checkout</button>
+  </aside>
+  <script src="cart.js"></script>
 
 </body>
 </html>
