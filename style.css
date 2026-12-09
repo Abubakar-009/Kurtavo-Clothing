@@ -81,9 +81,11 @@ a {
 
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--white);
   border-bottom: 1px solid var(--line);
-  position: relative;
 }
 
 .site-header::after {
@@ -102,13 +104,27 @@ a {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
   font-family: var(--font-head);
   font-size: 1.6rem;
   color: var(--ink);
   text-decoration: none;
+  flex-shrink: 0;
 }
 
-.logo span {
+.logo-mark {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+}
+
+.logo-wordmark {
+  color: var(--ink);
+}
+
+.logo-dot {
   color: var(--marigold);
 }
 
@@ -236,15 +252,15 @@ a {
 }
 
 .category:nth-child(1) {
-  background: var(--indigo);
+  background: linear-gradient(0deg, rgba(20, 22, 31, .72), rgba(20, 22, 31, .08) 75%), url("category-womens.jpeg") center / cover no-repeat;
 }
 
 .category:nth-child(2) {
-  background: var(--ink);
+  background: linear-gradient(0deg, rgba(20, 22, 31, .72), rgba(20, 22, 31, .08) 75%), url("category-mens.jpeg") center / cover no-repeat;
 }
 
 .category:nth-child(3) {
-  background: #7a5c00;
+  background: linear-gradient(0deg, rgba(20, 22, 31, .72), rgba(20, 22, 31, .08) 75%), url("category-accessories.jpeg") center / cover no-repeat;
 }
 
 .category:hover {

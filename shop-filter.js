@@ -18,9 +18,15 @@
 
   if (!cards.length || !category) return; // not the shop page
 
+  var requestedCategory = new URLSearchParams(window.location.search).get("category");
+  if (["men", "women", "accessories"].indexOf(requestedCategory) !== -1) {
+    category.value = requestedCategory;
+  }
+
   // Does the price fall in the chosen range?
   function priceMatches(amount, range) {
     if (range === "all") return true;
+    if (!Number.isFinite(amount)) return false;
     if (range === "under3000") return amount < 3000;
     if (range === "3000-5000") return amount >= 3000 && amount <= 5000;
     return amount > 5000; // "over5000"
@@ -35,7 +41,8 @@
       var title = card.querySelector("h2, h3");
       var name = title ? title.textContent.toLowerCase() : "";
       var sizes = (card.getAttribute("data-sizes") || "").split(/\s+/);
-      var amount = Number(card.getAttribute("data-price"));
+      var priceValue = card.getAttribute("data-price");
+      var amount = priceValue === null || priceValue === "" ? NaN : Number(priceValue);
       var cardCategory = card.getAttribute("data-category");
 
       var match =
@@ -60,6 +67,9 @@
     category.value = "all";
     size.value = "all";
     price.value = "all";
+    var url = new URL(window.location.href);
+    url.searchParams.delete("category");
+    window.history.replaceState({}, "", url);
     applyFilters();
   });
 
