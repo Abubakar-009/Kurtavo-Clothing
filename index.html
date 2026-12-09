@@ -6,6 +6,7 @@
   <title>Home | Kurtavo Clothing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="cart-trigger" type="button" data-cart-open aria-controls="cart-drawer" aria-expanded="false">
-        Cart <span class="cart-count" aria-hidden="true">0</span>
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart <span class="cart-count" aria-hidden="true">0</span>
       </button>
     </div>
   </header>
@@ -63,7 +64,7 @@
               <h3>Linen Shirt</h3>
               <p class="sizes">Sizes: S, M, L</p>
               <p class="price">PKR 3,500</p>
-              <button class="btn btn-small" type="button" data-add-to-cart>Add to cart</button>
+              <button class="btn btn-small" type="button" data-add-to-cart><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
             </div>
           </article>
           <article class="product-card">
@@ -73,7 +74,7 @@
               <h3>Denim Jacket</h3>
               <p class="sizes">Sizes: M, L, XL</p>
               <p class="price">PKR 5,800</p>
-              <button class="btn btn-small" type="button" data-add-to-cart>Add to cart</button>
+              <button class="btn btn-small" type="button" data-add-to-cart><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
             </div>
           </article>
           <article class="product-card">
@@ -83,7 +84,7 @@
               <h3>Cotton Tee</h3>
               <p class="sizes">Sizes: S, M, L, XL</p>
               <p class="price">PKR 2,000</p>
-              <button class="btn btn-small" type="button" data-add-to-cart>Add to cart</button>
+              <button class="btn btn-small" type="button" data-add-to-cart><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
             </div>
           </article>
           <article class="product-card">
@@ -93,7 +94,7 @@
 
               <p class="sizes">Sizes: 30, 32, 34</p>
               <p class="price">PKR 4,500</p>
-              <button class="btn btn-small" type="button" data-add-to-cart>Add to cart</button>
+              <button class="btn btn-small" type="button" data-add-to-cart><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
             </div>
           </article>
         </div>
@@ -109,24 +110,24 @@
           <h3>Newsletter</h3>
           <form class="newsletter" id="newsletter-form" action="#" novalidate>
             <input type="email" id="news-email" name="email" placeholder="Your email" aria-label="Email for newsletter" aria-describedby="newsletter-msg" maxlength="100" required>
-            <button class="btn btn-small" type="submit">Sign up</button>
+            <button class="btn btn-small" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Sign up</button>
           </form>
           <p class="newsletter-msg" id="newsletter-msg" aria-live="polite"></p>
         </div>
         <div>
           <h3>Follow us</h3>
           <ul>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">Facebook</a></li>
-            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a></li>
+            <li><a href="#"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></li>
+            <li><a href="#"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
           </ul>
         </div>
         <div>
           <h3>Store policies</h3>
           <ul>
-            <li><a href="#">Delivery</a></li>
-            <li><a href="#">Returns</a></li>
-            <li><a href="#">Clothing care</a></li>
+            <li><a href="#"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Delivery</a></li>
+            <li><a href="#"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Returns</a></li>
+            <li><a href="#"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Clothing care</a></li>
           </ul>
         </div>
       </div>
@@ -157,7 +158,7 @@
       <div class="cart-summary-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
       <p>Shipping and taxes are calculated at checkout.</p>
     </div>
-    <button class="btn cart-checkout" id="cart-checkout" type="button" disabled>Checkout</button>
+    <button class="btn cart-checkout" id="cart-checkout" type="button" disabled><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Checkout</button>
   </aside>
   <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-describedby="checkout-description" hidden>
     <div class="checkout-modal-backdrop" data-checkout-close aria-hidden="true"></div>

@@ -64,7 +64,10 @@
       removeButton.type = "button";
       removeButton.dataset.cartRemove = item.id;
       removeButton.setAttribute("aria-label", "Remove " + item.name + " from cart");
-      removeButton.textContent = "Remove";
+      var removeIcon = document.createElement("i");
+      removeIcon.className = "fa-solid fa-trash-can";
+      removeIcon.setAttribute("aria-hidden", "true");
+      removeButton.appendChild(removeIcon);
 
       details.className = "cart-item-details";
       details.append(name, price, quantity);
